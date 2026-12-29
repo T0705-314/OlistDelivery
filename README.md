@@ -1,6 +1,6 @@
 # Olist 电商订单履约与低分评价分析
 
-[在线切换评价时点、件数和评分阈值](https://t0705-314.github.io/OlistDelivery/)　·　[订单整合 SQL](sql/orders.sql)　·　[分层对照 SQL](sql/metrics.sql)　·　[验证记录](https://github.com/T0705-314/OlistDelivery/actions)
+[在线切换评价时点、件数和评分阈值](https://t0705-314.github.io/OlistDelivery/)　·　[订单整合 SQL](sql/orders.sql)　·　[分层对照 SQL](sql/metrics.sql)　·　[分步 Notebook](analysis.ipynb)　·　[验证记录](https://github.com/T0705-314/OlistDelivery/actions)
 
 **只看签收后的评价，会遗漏约七成已评价的逾期订单。** 在巴西电商平台 Olist 的 6,381 笔有评价的逾期订单中，4,473 笔的最后评价回复时间早于签收。平台复盘配送体验时，应该单列等待期间的反馈。
 
@@ -23,6 +23,10 @@
 3. **比较相近的订单。** 按收件州、购买季度、单件或多件分组，组内两类订单均有至少 5 笔评价才纳入。按每组逾期订单数给两边加相同权重，全样本保留 142 组，覆盖 6,173 / 6,381 笔逾期评价。商品质量、卖家服务和评价选择仍可能干扰比较。
 
 **可以怎样验证运营建议？** 在承诺日结束后，把尚未签收的订单随机分为常规服务组和进度通知组。事先确定七日投诉率为主要指标，同时跟踪触达率、评价响应率和额外服务成本。当前分析只讨论历史关联，未实际实施这项实验。
+
+## 分步运行
+
+[analysis.ipynb](analysis.ipynb) 已附本地运行结果和参数练习。可以在 Kaggle 添加文末数据集后运行，也可以在本地先执行 `python source.py`，再用安装了 pandas 和 NumPy 的 Jupyter 打开。 笔记本使用 pandas 重新计算核心指标，便于与 SQL 结果交叉核对。
 
 ## 在本地复核
 

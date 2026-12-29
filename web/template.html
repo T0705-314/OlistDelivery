@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>订单迟到了，买家什么时候给出低分？ · T0705-314</title>
+<meta name="description" content="对照全部评价和签收后评价，按配送时效、订单件数和评分阈值分析巴西电商履约。">
+<style>
+__STYLE__
+</style>
+</head>
+<body>
+<div class="shell">
+<nav aria-label="作品导航">
+  <a class="home" href="https://t0705-314.github.io/T0705-314/"><svg aria-hidden="true" viewBox="0 0 20 20" class="logo"><path d="M0 11h5v8H0zM7 5h5v14H7zM14 0h5v19h-5z"/></svg><span class="id">T0705-314</span> 作品集</a>
+  <div><a href="https://github.com/T0705-314/OlistDelivery/tree/main/results">结果表 ↗</a><a href="https://github.com/T0705-314/OlistDelivery">源代码 ↗</a></div>
+</nav>
+<header>
+<p class="kicker">03 &nbsp;/&nbsp; Delivery analytics &nbsp; + &nbsp; SQL</p>
+<h1>订单迟到了，买家什么时候给出低分？</h1>
+<p>Olist 的 6,381 笔有评价的逾期订单里，有 4,473 笔在签收前就已回复评价。只看签收后的反馈，会遗漏哪些顾客的声音？</p>
+</header>
+<main>
+<div class="tools">
+ <div class="tabs" role="group" aria-label="评价时间">
+ <button data-mode="all" aria-pressed="true">全部评价</button><button data-mode="after" aria-pressed="false">只看签收后</button></div>
+ <div class="filters">
+ <label>订单件数　<select id="basket"><option value="all">全部</option><option value="single">单件</option><option value="multi">多件</option></select></label>
+ <label>低分定义　<select id="threshold"><option value="2">1–2 星</option><option value="1">仅 1 星</option></select></label>
+ </div>
+</div>
+<div class="metrics" id="summary" aria-live="polite"></div>
+<section class="feature">
+ <div class="line"><h2>按逾期天数查看低分率</h2><div class="legend"><span style="--sample:var(--accent)">全部评价</span><span style="--sample:#688395">只看签收后</span></div></div>
+ <p>以承诺日期为界，当天送达算准时。每组两条横线使用相同刻度。右侧为低分率、低分订单数和已评分订单数。</p>
+ <div class="bars" id="bands"></div>
+ <p class="note" id="mix"></p>
+</section>
+<div class="tip" id="takeaway"></div>
+<section>
+ <h2>如果两组订单结构相近，结果会怎样？</h2>
+ <p>按收件州、购买季度、单件或多件分组，仅保留准时与逾期都达到 5 笔评价的分组。以各组逾期订单数为权重，分别重算两种配送情况的低分率。</p>
+ <div class="scroll"><table><thead><tr><th>对比方式</th><th>逾期低分率</th><th>准时低分率</th><th>差值（百分点）</th></tr></thead><tbody id="adjusted"></tbody></table></div>
+ <p id="coverage" class="note"></p>
+</section>
+<section class="grid">
+ <div><h3>复盘时要保留等待中的反馈</h3><p>如果客服只在签收后回访，容易漏掉仍在等待的低分用户。可以在承诺日结束后，对未签收的订单随机测试主动告知进度，比较投诉率，同时跟踪响应率和回访成本。</p></div>
+ <div><h3>不能把差异当成因果效应</h3><p>本分析只包含最终签收并有评价的订单。即使按地区、季度和件数调整，商品质量、卖家服务和主动评价意愿仍会影响结果。切换评价时点也会改变纳入的订单。</p></div>
+</section>
+<details><summary>核对订单去重和承诺日的处理方式</summary>
+ <div id="audit"></div>
+</details>
+</main>
+<footer>
+<p>数据来自 Olist 在 Kaggle 发布的 <a href="https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce">Brazilian E-Commerce Public Dataset v2</a>。本页使用订单、客户、明细和评价表，进行过滤、汇总与分层比较。数据衍生表和图按 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> 共享。</p>
+<p>公开数据练习　<a href="https://github.com/T0705-314/OlistDelivery/tree/main/sql">查看订单及分层 SQL</a>　<a href="https://t0705-314.github.io/RetailCohorts/">下一篇　零售顾客复购分析 →</a></p>
+</footer>
+</div>
+<script>
+const data = __PAYLOAD__;
+__SCRIPT__
+</script>
+</body>
+</html>

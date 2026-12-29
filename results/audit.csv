@@ -1,0 +1,2 @@
+total_orders,customers,item_rows,review_rows,delivered_status,valid_deliveries,late_calendar,late_timestamp,due_day,reviewed,answered_after,multiple_reviews,naive_join_rows
+99441,99441,112650,99224,96478,96470,6534,7826,1292,95824,91171,525,110005

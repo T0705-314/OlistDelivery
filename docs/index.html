@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>订单迟到了，买家什么时候给出低分？ · T0705-314</title>
+<meta name="description" content="对照全部评价和签收后评价，按配送时效、订单件数和评分阈值分析巴西电商履约。">
+<style>
+:root {
+  color-scheme:light; --paper:#faf9f6; --ink:#142d3b; --muted:#506776; --line:#d6dfdf;
+  --accent:#6945a1; --pale:#efe9f8; --old:#ac5429; --light:#eaf0f0; --dim:#617d92;
+  --mono:"Cascadia Mono",Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Segoe UI",system-ui,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.65;font-variant-numeric:tabular-nums}
+a{color:var(--accent);text-underline-offset:.22em}
+a:hover{text-decoration-thickness:2px}
+button,select{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #dc8e27;outline-offset:3px}
+.shell{max-width:1104px;width:calc(100% - 88px);margin:auto}
+nav,nav div,.line,.tools,.tabs,.legend{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+nav{justify-content:space-between;border-bottom:1px solid var(--line);min-height:68px;font-size:14px}
+nav a{color:var(--ink);text-decoration:none;font-weight:600}
+nav a:hover{text-decoration:underline}
+.id{font:700 14px var(--mono);letter-spacing:.03em}
+.id span{color:var(--accent)}
+header{padding:38px 0 26px}
+.kicker{color:var(--accent);font:700 13px var(--mono);letter-spacing:.09em;text-transform:uppercase;margin:0 0 12px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(30px,3.5vw,47px);line-height:1.28;letter-spacing:-.035em;font-weight:760}
+header p:last-of-type{font-size:17px;color:var(--muted);max-width:920px;margin-top:15px}
+.tools,.line{justify-content:space-between}
+.tools{padding-bottom:16px}
+.tabs{gap:2px;background:#e7edec;padding:4px;border-radius:9px}
+button{background:none;border:0;border-radius:6px;padding:6px 14px;font-size:14px;font-weight:550}
+button[aria-pressed="true"]{background:var(--ink);color:white}
+button:hover:not([aria-pressed="true"]){background:#d6e1e1}
+select{border:1px solid #bacacb;background:white;border-radius:6px;padding:6px 12px;font-size:14px;min-width:100px}
+label{font-size:14px;font-weight:600}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);background:var(--ink);color:white;border-radius:13px;padding:26px 6px;overflow:hidden}
+.metrics div{padding:0 26px}
+.metrics div+div{border-left:1px solid #ffffff40}
+.metrics span{color:#ccdae1;font-size:14px;display:block}
+.metrics b{display:block;font-size:clamp(29px,3.5vw,43px);letter-spacing:-.035em;line-height:1.3;margin:5px 0;font-weight:650;white-space:nowrap}
+.metrics div:first-child b{color:#d5b9ff}
+.metrics small{display:block;font-size:14px;color:#ebf1f5}
+h2{font-size:23px;line-height:1.4;letter-spacing:-.03em}
+h3{font-size:17px;line-height:1.4}
+.note,.legend,figcaption,footer,section p,details p{font-size:14px;color:var(--muted)}
+section p{font-size:15px}
+section{margin-top:34px}
+section h2+p,section h3+p{margin-top:8px}
+figure{margin:0}
+.legend{gap:18px;line-height:1.5}
+.legend span:before{content:"";display:inline-block;width:11px;height:11px;margin-right:6px;background:var(--sample);border-radius:3px}
+.feature{border-top:2px solid var(--ink);background:#fff;padding:23px 26px;border-bottom:1px solid var(--line)}
+.tip{background:var(--pale);padding:16px 21px;border-left:4px solid var(--accent);font-size:15px;margin-top:20px;line-height:1.8}
+.fig{margin-top:16px}
+table{width:100%;border-collapse:collapse;text-align:right;font-size:14px;white-space:nowrap}
+td,th{border-bottom:1px solid var(--line);padding:9px 12px}
+thead th{color:var(--muted);background:var(--paper);font-weight:600}
+td:first-child,th:first-child{text-align:left}
+tbody tr:hover{background:var(--pale)}
+td.mark{font-weight:700;color:var(--accent)}
+.scroll{overflow-x:auto;margin-top:14px}
+details{border-block:1px solid var(--line);padding:14px 0;margin:22px 0 0}
+summary{font-weight:600;cursor:pointer}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:38px}
+footer{border-top:1px solid var(--line);margin:38px 0 0;padding:22px 0 39px}
+footer p+p{margin-top:8px}
+strong{color:var(--ink)}
+nav .home{display:inline-flex;gap:8px;align-items:center}
+.logo{width:21px;height:21px;display:inline-block;fill:var(--accent)}
+svg{max-width:100%}
+@media(max-width:800px){
+ .shell{width:calc(100% - 40px)}
+ .metrics div{padding:0 15px}
+ .metrics small{font-size:13px}
+ nav{min-height:58px}
+ .feature{padding:18px}
+}
+@media(max-width:620px){
+ nav,nav div,.tools,.line{gap:10px}
+ .shell{width:calc(100% - 32px)}
+ .id{font-size:13px}
+ nav a,nav{font-size:13px}
+ header{padding:25px 0 20px}
+ header p:last-of-type{font-size:15px}
+ h1{font-size:29px}h2{font-size:20px}
+ .metrics{grid-template-columns:1fr 1fr;padding:16px 0;row-gap:14px}
+ .metrics div:first-child{grid-column:1/-1;border-bottom:1px solid #ffffff40;padding-bottom:14px}
+ .metrics div:nth-child(2){border:0}
+ .metrics b{font-size:26px}.metrics div:first-child b{font-size:35px}
+ .metrics span{font-size:13px}
+ .metrics div{padding:0 13px}
+ .metrics small{font-size:12px;line-height:1.55}
+ .tools{align-items:flex-start;gap:12px}
+ .tabs button{padding:5px 12px}
+ section{margin-top:24px}
+ .feature{padding:18px 12px}
+ .tip{padding:14px;font-size:14px}
+ .legend{gap:13px;font-size:13px}
+ .grid{grid-template-columns:1fr;gap:15px}
+ .scroll{font-size:13px}
+ td,th{padding:8px}
+}
+@media print{
+ body{background:white}
+ .shell{width:100%}
+ .metrics,button{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ section,.metrics,.feature{break-inside:avoid}
+ nav,.tools,details:not([open]){display:none}
+}
+.filters{display:flex;align-items:center;gap:22px}
+.bars{margin:18px 0 6px}
+.band{display:grid;grid-template-columns:115px 1fr;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.band>strong{font-size:16px}
+.series{display:grid;grid-template-columns:1fr 80px 150px;gap:12px;font-size:14px;align-items:center;text-align:right}
+.series+.series{margin-top:4px}
+.series span:last-child{color:var(--muted)}
+.series i{display:block;height:12px;background:#edf0f0}
+.series i b{display:block;height:100%;background:var(--accent)}
+.series.after i b{background:#688395}
+.series[data-on="true"] span:nth-child(2){font-weight:750;color:var(--accent)}
+.series.after[data-on="true"] span:nth-child(2){color:#294d63}
+.note,#audit p{margin-top:12px}
+#summary em{font-style:normal;font-size:15px;font-weight:500}
+@media(max-width:620px){
+ .filters{gap:12px;justify-content:space-between;width:100%}
+ .filters label{font-size:13px}
+ .filters select{min-width:70px;padding:5px 8px}
+ .band{display:block}
+ .band>strong{font-size:14px;display:block;margin-bottom:5px}
+ .series{grid-template-columns:1fr 55px 96px;gap:5px;font-size:12px}
+ .series i{height:9px}
+ #summary em{font-size:11px}
+}
+
+</style>
+</head>
+<body>
+<div class="shell">
+<nav aria-label="作品导航">
+  <a class="home" href="https://t0705-314.github.io/T0705-314/"><svg aria-hidden="true" viewBox="0 0 20 20" class="logo"><path d="M0 11h5v8H0zM7 5h5v14H7zM14 0h5v19h-5z"/></svg><span class="id">T0705-314</span> 作品集</a>
+  <div><a href="https://github.com/T0705-314/OlistDelivery/tree/main/results">结果表 ↗</a><a href="https://github.com/T0705-314/OlistDelivery">源代码 ↗</a></div>
+</nav>
+<header>
+<p class="kicker">03 &nbsp;/&nbsp; Delivery analytics &nbsp; + &nbsp; SQL</p>
+<h1>订单迟到了，买家什么时候给出低分？</h1>
+<p>Olist 的 6,381 笔有评价的逾期订单里，有 4,473 笔在签收前就已回复评价。只看签收后的反馈，会遗漏哪些顾客的声音？</p>
+</header>
+<main>
+<div class="tools">
+ <div class="tabs" role="group" aria-label="评价时间">
+ <button data-mode="all" aria-pressed="true">全部评价</button><button data-mode="after" aria-pressed="false">只看签收后</button></div>
+ <div class="filters">
+ <label>订单件数　<select id="basket"><option value="all">全部</option><option value="single">单件</option><option value="multi">多件</option></select></label>
+ <label>低分定义　<select id="threshold"><option value="2">1–2 星</option><option value="1">仅 1 星</option></select></label>
+ </div>
+</div>
+<div class="metrics" id="summary" aria-live="polite"></div>
+<section class="feature">
+ <div class="line"><h2>按逾期天数查看低分率</h2><div class="legend"><span style="--sample:var(--accent)">全部评价</span><span style="--sample:#688395">只看签收后</span></div></div>
+ <p>以承诺日期为界，当天送达算准时。每组两条横线使用相同刻度。右侧为低分率、低分订单数和已评分订单数。</p>
+ <div class="bars" id="bands"></div>
+ <p class="note" id="mix"></p>
+</section>
+<div class="tip" id="takeaway"></div>
+<section>
+ <h2>如果两组订单结构相近，结果会怎样？</h2>
+ <p>按收件州、购买季度、单件或多件分组，仅保留准时与逾期都达到 5 笔评价的分组。以各组逾期订单数为权重，分别重算两种配送情况的低分率。</p>
+ <div class="scroll"><table><thead><tr><th>对比方式</th><th>逾期低分率</th><th>准时低分率</th><th>差值（百分点）</th></tr></thead><tbody id="adjusted"></tbody></table></div>
+ <p id="coverage" class="note"></p>
+</section>
+<section class="grid">
+ <div><h3>复盘时要保留等待中的反馈</h3><p>如果客服只在签收后回访，容易漏掉仍在等待的低分用户。可以在承诺日结束后，对未签收的订单随机测试主动告知进度，比较投诉率，同时跟踪响应率和回访成本。</p></div>
+ <div><h3>不能把差异当成因果效应</h3><p>本分析只包含最终签收并有评价的订单。即使按地区、季度和件数调整，商品质量、卖家服务和主动评价意愿仍会影响结果。切换评价时点也会改变纳入的订单。</p></div>
+</section>
+<details><summary>核对订单去重和承诺日的处理方式</summary>
+ <div id="audit"></div>
+</details>
+</main>
+<footer>
+<p>数据来自 Olist 在 Kaggle 发布的 <a href="https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce">Brazilian E-Commerce Public Dataset v2</a>。本页使用订单、客户、明细和评价表，进行过滤、汇总与分层比较。数据衍生表和图按 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> 共享。</p>
+<p>公开数据练习　<a href="https://github.com/T0705-314/OlistDelivery/tree/main/sql">查看订单及分层 SQL</a>　<a href="https://t0705-314.github.io/RetailCohorts/">下一篇　零售顾客复购分析 →</a></p>
+</footer>
+</div>
+<script>
+const data = {"audit":[{"total_orders":99441,"customers":99441,"item_rows":112650,"review_rows":99224,"delivered_status":96478,"valid_deliveries":96470,"late_calendar":6534,"late_timestamp":7826,"due_day":1292,"reviewed":95824,"answered_after":91171,"multiple_reviews":525,"naive_join_rows":110005}],"summary":[{"basket":"all","timing":"all","threshold":1,"on_count":89443,"on_low":5920,"late_count":6381,"late_low":3431,"matched_cells":142,"matched_late":6173,"matched_on":82339,"std_late_pct":53.944597,"std_on_pct":6.597279},{"basket":"all","timing":"all","threshold":2,"on_count":89443,"on_low":8289,"late_count":6381,"late_low":3983,"matched_cells":142,"matched_late":6173,"matched_on":82339,"std_late_pct":62.611372,"std_on_pct":9.339206},{"basket":"all","timing":"after","threshold":1,"on_count":89263,"on_low":5895,"late_count":1908,"late_low":258,"matched_cells":74,"matched_late":1682,"matched_on":73010,"std_late_pct":12.604043,"std_on_pct":5.947631},{"basket":"all","timing":"after","threshold":2,"on_count":89263,"on_low":8258,"late_count":1908,"late_low":371,"matched_cells":74,"matched_late":1682,"matched_on":73010,"std_late_pct":18.608799,"std_on_pct":8.489217},{"basket":"single","timing":"all","threshold":1,"on_count":80407,"on_low":4187,"late_count":5889,"late_low":3143,"matched_cells":111,"matched_late":5781,"matched_on":76163,"std_late_pct":53.502854,"std_on_pct":5.428159},{"basket":"single","timing":"all","threshold":2,"on_count":80407,"on_low":6067,"late_count":5889,"late_low":3657,"matched_cells":111,"matched_late":5781,"matched_on":76163,"std_late_pct":62.238367,"std_on_pct":7.939154},{"basket":"single","timing":"after","threshold":1,"on_count":80249,"on_low":4166,"late_count":1732,"late_low":199,"matched_cells":67,"matched_late":1603,"matched_on":69270,"std_late_pct":11.416095,"std_on_pct":5.249745},{"basket":"single","timing":"after","threshold":2,"on_count":80249,"on_low":6040,"late_count":1732,"late_low":305,"matched_cells":67,"matched_late":1603,"matched_on":69270,"std_late_pct":17.529632,"std_on_pct":7.618094},{"basket":"multi","timing":"all","threshold":1,"on_count":9036,"on_low":1733,"late_count":492,"late_low":288,"matched_cells":31,"matched_late":392,"matched_on":6176,"std_late_pct":60.459184,"std_on_pct":23.838816},{"basket":"multi","timing":"all","threshold":2,"on_count":9036,"on_low":2222,"late_count":492,"late_low":326,"matched_cells":31,"matched_late":392,"matched_on":6176,"std_late_pct":68.112245,"std_on_pct":29.986404},{"basket":"multi","timing":"after","threshold":1,"on_count":9014,"on_low":1729,"late_count":176,"late_low":59,"matched_cells":7,"matched_late":79,"matched_on":3740,"std_late_pct":36.708861,"std_on_pct":20.10855},{"basket":"multi","timing":"after","threshold":2,"on_count":9014,"on_low":2218,"late_count":176,"late_low":66,"matched_cells":7,"matched_late":79,"matched_on":3740,"std_late_pct":40.506329,"std_on_pct":26.165293}],"bands":[{"basket":"all","timing":"all","threshold":1,"band":0,"orders":89443,"low":5920,"low_pct":6.61874},{"basket":"all","timing":"all","threshold":1,"band":1,"orders":1852,"low":465,"low_pct":25.107991},{"basket":"all","timing":"all","threshold":1,"band":2,"orders":1748,"low":1024,"low_pct":58.581236},{"basket":"all","timing":"all","threshold":1,"band":3,"orders":2781,"low":1942,"low_pct":69.830996},{"basket":"all","timing":"all","threshold":2,"band":0,"orders":89443,"low":8289,"low_pct":9.267355},{"basket":"all","timing":"all","threshold":2,"band":1,"orders":1852,"low":595,"low_pct":32.12743},{"basket":"all","timing":"all","threshold":2,"band":2,"orders":1748,"low":1183,"low_pct":67.677346},{"basket":"all","timing":"all","threshold":2,"band":3,"orders":2781,"low":2205,"low_pct":79.288026},{"basket":"all","timing":"after","threshold":1,"band":0,"orders":89263,"low":5895,"low_pct":6.60408},{"basket":"all","timing":"after","threshold":1,"band":1,"orders":1436,"low":183,"low_pct":12.743733},{"basket":"all","timing":"after","threshold":1,"band":2,"orders":396,"low":56,"low_pct":14.141414},{"basket":"all","timing":"after","threshold":1,"band":3,"orders":76,"low":19,"low_pct":25.0},{"basket":"all","timing":"after","threshold":2,"band":0,"orders":89263,"low":8258,"low_pct":9.251314},{"basket":"all","timing":"after","threshold":2,"band":1,"orders":1436,"low":267,"low_pct":18.593315},{"basket":"all","timing":"after","threshold":2,"band":2,"orders":396,"low":81,"low_pct":20.454545},{"basket":"all","timing":"after","threshold":2,"band":3,"orders":76,"low":23,"low_pct":30.263158},{"basket":"single","timing":"all","threshold":1,"band":0,"orders":80407,"low":4187,"low_pct":5.207258},{"basket":"single","timing":"all","threshold":1,"band":1,"orders":1700,"low":399,"low_pct":23.470588},{"basket":"single","timing":"all","threshold":1,"band":2,"orders":1604,"low":938,"low_pct":58.478803},{"basket":"single","timing":"all","threshold":1,"band":3,"orders":2585,"low":1806,"low_pct":69.864603},{"basket":"single","timing":"all","threshold":2,"band":0,"orders":80407,"low":6067,"low_pct":7.545363},{"basket":"single","timing":"all","threshold":2,"band":1,"orders":1700,"low":524,"low_pct":30.823529},{"basket":"single","timing":"all","threshold":2,"band":2,"orders":1604,"low":1084,"low_pct":67.581047},{"basket":"single","timing":"all","threshold":2,"band":3,"orders":2585,"low":2049,"low_pct":79.26499},{"basket":"single","timing":"after","threshold":1,"band":0,"orders":80249,"low":4166,"low_pct":5.191342},{"basket":"single","timing":"after","threshold":1,"band":1,"orders":1314,"low":144,"low_pct":10.958904},{"basket":"single","timing":"after","threshold":1,"band":2,"orders":353,"low":43,"low_pct":12.181303},{"basket":"single","timing":"after","threshold":1,"band":3,"orders":65,"low":12,"low_pct":18.461538},{"basket":"single","timing":"after","threshold":2,"band":0,"orders":80249,"low":6040,"low_pct":7.526574},{"basket":"single","timing":"after","threshold":2,"band":1,"orders":1314,"low":223,"low_pct":16.971081},{"basket":"single","timing":"after","threshold":2,"band":2,"orders":353,"low":66,"low_pct":18.696884},{"basket":"single","timing":"after","threshold":2,"band":3,"orders":65,"low":16,"low_pct":24.615385},{"basket":"multi","timing":"all","threshold":1,"band":0,"orders":9036,"low":1733,"low_pct":19.17884},{"basket":"multi","timing":"all","threshold":1,"band":1,"orders":152,"low":66,"low_pct":43.421053},{"basket":"multi","timing":"all","threshold":1,"band":2,"orders":144,"low":86,"low_pct":59.722222},{"basket":"multi","timing":"all","threshold":1,"band":3,"orders":196,"low":136,"low_pct":69.387755},{"basket":"multi","timing":"all","threshold":2,"band":0,"orders":9036,"low":2222,"low_pct":24.590527},{"basket":"multi","timing":"all","threshold":2,"band":1,"orders":152,"low":71,"low_pct":46.710526},{"basket":"multi","timing":"all","threshold":2,"band":2,"orders":144,"low":99,"low_pct":68.75},{"basket":"multi","timing":"all","threshold":2,"band":3,"orders":196,"low":156,"low_pct":79.591837},{"basket":"multi","timing":"after","threshold":1,"band":0,"orders":9014,"low":1729,"low_pct":19.181274},{"basket":"multi","timing":"after","threshold":1,"band":1,"orders":122,"low":39,"low_pct":31.967213},{"basket":"multi","timing":"after","threshold":1,"band":2,"orders":43,"low":13,"low_pct":30.232558},{"basket":"multi","timing":"after","threshold":1,"band":3,"orders":11,"low":7,"low_pct":63.636364},{"basket":"multi","timing":"after","threshold":2,"band":0,"orders":9014,"low":2218,"low_pct":24.606168},{"basket":"multi","timing":"after","threshold":2,"band":1,"orders":122,"low":44,"low_pct":36.065574},{"basket":"multi","timing":"after","threshold":2,"band":2,"orders":43,"low":15,"low_pct":34.883721},{"basket":"multi","timing":"after","threshold":2,"band":3,"orders":11,"low":7,"low_pct":63.636364}]};
+"use strict";
+const $ = id => document.getElementById(id);
+const n = x => x.toLocaleString("zh-CN");
+const pct = x => x == null ? "—" : x.toFixed(2) + "%";
+const metric = (label,v,sub) => "<div><span>"+label+"</span><b>"+v+"</b><small>"+sub+"</small></div>";
+const names = ["准时送达", "晚 1–3 天", "晚 4–7 天", "晚 8 天及以上"];
+let mode = "all";
+function render() {
+  const match = r => r.basket === $("basket").value && r.threshold === Number($("threshold").value);
+  const summaries = data.summary.filter(match);
+  const full = summaries.find(r => r.timing === "all");
+  const after = summaries.find(r => r.timing === "after");
+  const s = mode === "all" ? full : after;
+  const late = 100*s.late_low/s.late_count, on = 100*s.on_low/s.on_count;
+  $("summary").innerHTML = [
+    metric("逾期订单低分率", pct(late), n(s.late_low)+" 笔低分 / "+n(s.late_count)+" 笔"),
+    metric("准时订单低分率", pct(on), n(s.on_low)+" 笔低分 / "+n(s.on_count)+" 笔"),
+    metric("低分率相差", (late-on).toFixed(2)+'<em> 个百分点</em>', "有评价的订单共 "+n(s.late_count+s.on_count)+" 笔")
+  ].join("");
+  const rows = data.bands.filter(match);
+  $("bands").innerHTML = names.map((title,band)=>{
+    const series = ["all","after"].map(timing=>{
+      const r = rows.find(x => x.band === band && x.timing === timing);
+      return '<div class="series '+timing+'" data-on="'+(timing===mode)+'" aria-label="'+(timing==="all"?"全部评价":"签收后评价")+'"><i><b style="width:'+r.low_pct+'%"></b></i><span>'+pct(r.low_pct)+'</span><span>'+n(r.low)+' / '+n(r.orders)+'</span></div>';
+    }).join("");
+    return '<div class="band"><strong>'+title+'</strong><div>'+series+'</div></div>';
+  }).join("");
+  const early = full.late_count-after.late_count;
+  $("mix").textContent = "条形从 0% 到 100%。加粗数值对应上方所选评价时间。当前订单范围内，有 "+n(early)+" 笔逾期订单在签收前已回复评价，占逾期评价的 "+pct(100*early/full.late_count)+"。";
+  $("takeaway").innerHTML = "<strong>为什么要看评价时间？</strong> 保留全部评价时，逾期订单低分率为 "+pct(100*full.late_low/full.late_count)+"。只看签收后回复的评价时为 "+pct(100*after.late_low/after.late_count)+"，此时留下的逾期订单仅占原来的 "+pct(100*after.late_count/full.late_count)+"。这是样本构成发生变化的结果。";
+  const row = (title,a,b) => "<tr><td>"+title+"</td><td>"+pct(a)+"</td><td>"+pct(b)+'</td><td class="mark">'+(a-b).toFixed(2)+"</td></tr>";
+  $("adjusted").innerHTML = row("直接比较",late,on)+row("同结构加权",s.std_late_pct,s.std_on_pct);
+  $("coverage").textContent = "共 "+s.matched_cells+" 个可比较分组，覆盖 "+n(s.matched_late)+" 笔逾期和 "+n(s.matched_on)+" 笔准时订单，保留逾期样本的 "+pct(100*s.matched_late/s.late_count)+"。低覆盖率时需谨慎外推。";
+}
+const a=data.audit[0];
+$("audit").innerHTML = "<p>原表 "+n(a.total_orders)+" 笔订单中，"+n(a.delivered_status)+" 笔标记为已签收。检查日期与明细后剩下 "+n(a.valid_deliveries)+" 笔，其中 "+n(a.reviewed)+" 笔有评价。</p>"+
+  "<p>如果将商品明细和评价直接连接，会产生 "+n(a.naive_join_rows)+" 行。先按订单汇总商品，再为每笔订单保留最近一次回复，避免重复计数。有 "+n(a.multiple_reviews)+" 笔含多次评价。</p>"+
+  "<p>按时间戳会判定 "+n(a.late_timestamp)+" 笔逾期，其中 "+n(a.due_day)+" 笔在承诺日当天送达。按自然日计算，"+n(a.late_calendar)+" 笔逾期，占全部有效签收订单的 "+pct(100*a.late_calendar/a.valid_deliveries)+"。</p>";
+document.querySelectorAll("[data-mode]").forEach(b=>b.addEventListener("click",()=>{
+  mode=b.dataset.mode;
+  document.querySelectorAll("[data-mode]").forEach(btn=>btn.setAttribute("aria-pressed",String(btn===b)));
+  render();
+}));
+$("basket").addEventListener("change",render);
+$("threshold").addEventListener("change",render);
+render();
+
+</script>
+</body>
+</html>
